@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h4{
+            align-self: flex-start;
+            margin-left: 5%;
+        }
+    </style>
+</head>
+<body>
+    <h4>Diaporama manuel</h4>
+    <img src="image1.webp" alt="image" id="image" height="350px">
+    <div>
+        <button id="btnPre">image précédente</button>
+        <button id="btnSuiv">image suivante</button>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        const imgs = ['image1.webp','image2.webp','image3.webp','image4.webp','image5.webp'];
+        let indexImg = 0;
+        function suivant() {
+            if (indexImg == imgs.length-1){
+                indexImg = 0;
+            $('#image').attr('src',imgs[indexImg]);
+            }
+            indexImg++;
+            $('#image').attr('src',imgs[indexImg]);
+        }
+        function precedent() {
+            if (indexImg == 0){
+                indexImg = imgs.length-1;
+            $('#image').attr('src', imgs[indexImg]);
+        }
+            indexImg--;
+            $('#image').attr('src', imgs[indexImg]);
+        }
+        $(document).ready(function () {
+            $('#btnPre').click(precedent);
+            $('#btnSuiv').click(suivant);
+        })
+    </script>
+</body>
+</html>
